@@ -1,0 +1,22 @@
+name: "My API Benchmark"
+endpoints:
+  - name: "Get Users"
+    url: "https://jsonplaceholder.typicode.com/users"
+    method: GET
+    headers:
+      Accept: "application/json"
+  - name: "Create Post"
+    url: "https://jsonplaceholder.typicode.com/posts"
+    method: POST
+    headers:
+      Content-Type: "application/json"
+    body: '{"title":"test","body":"hello","userId":1}'
+settings:
+  concurrency: 10
+  requests: 100
+  duration: 30s
+  timeout: 10s
+  warmup: 5
+output:
+  format: [json, html, markdown]
+  dir: "./results"
